@@ -50,12 +50,30 @@
       <a href="#product">PRODUCT</a>
       <a href="#features">DESIGN</a>
       <a href="#story">ABOUT</a>
+      <a href="cart.html" class="mobile-cart-link">
+        CART <span id="mobileCartCount">00</span>
+      </a>
     </nav>
 
-    <button class="menu-button" id="menuButton" aria-label="Toggle menu">
-      <span></span>
-      <span></span>
-    </button>
+    <div class="header-actions">
+
+      <a href="cart.html" class="header-cart" aria-label="Open shopping cart">
+        <span>CART</span>
+        <span class="cart-count" id="cartCount">00</span>
+        <span class="cart-symbol">↗</span>
+      </a>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
 
   </header>
 
@@ -234,6 +252,7 @@
             <div>03 — FUNCTION-FOCUSED FORM</div>
           </div>
 
+          <!-- PRODUCT AVAILABILITY -->
           <div class="product-bottom">
 
             <div>
@@ -241,11 +260,35 @@
               <strong>IN DEVELOPMENT</strong>
             </div>
 
+            <div>
+              <small>PRICE</small>
+              <strong>NOT ANNOUNCED</strong>
+            </div>
+
+          </div>
+
+          <!-- ADD TO CART -->
+          <div class="product-cart-action">
+
+            <button
+              type="button"
+              class="add-to-cart"
+              id="addCoolStation"
+            >
+              <span>ADD TO CART</span>
+              <span>+</span>
+            </button>
+
+            <span class="cart-action-note">
+              SAVE THIS CONCEPT TO YOUR CART
+            </span>
+
           </div>
 
           <small class="disclaimer">
             Concept product only. Not currently available for purchase.
             Final specifications and performance remain unverified.
+            Adding this product to your cart does not place an order.
           </small>
 
         </div>
@@ -351,6 +394,7 @@
     <div>
       <span>© 2026 VEXORA</span>
       <a href="#home">BACK TO TOP ↑</a>
+      <a href="cart.html">YOUR CART ↗</a>
     </div>
 
   </footer>
