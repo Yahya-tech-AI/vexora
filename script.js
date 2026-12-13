@@ -1,7 +1,7 @@
 
 /* =========================================
    VEXORA — GLOBAL JAVASCRIPT
-   Splash • Navigation • Reveal • Interactions
+   Splash • Navigation • Reveal • Cart
    VX / 001 — COOL STATION X
 ========================================= */
 
@@ -25,7 +25,8 @@ const CONFIG = {
   splashDuration: 2200,
   toastDuration: 3000,
   revealThreshold: 0.12,
-  headerScrollThreshold: 40
+  headerScrollThreshold: 40,
+  cartStorageKey: "nexgrip_cart_v1"
 };
 
 const prefersReducedMotion = window.matchMedia(
@@ -62,26 +63,25 @@ function startSplash() {
   }
 
   const start = performance.now();
-  const duration = CONFIG.splashDuration;
 
   function updateSplash(now) {
-    const elapsed = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-
-    const percentage = Math.round(progress * 100);
+    const progress = Math.min(
+      (now - start) / CONFIG.splashDuration,
+      1
+    );
 
     if (splashProgress) {
-      splashProgress.style.width = `${percentage}%`;
+      splashProgress.style.width =
+        `${Math.round(progress * 100)}%`;
     }
 
     if (splashText) {
-      const messageIndex = Math.min(
+      const index = Math.min(
         Math.floor(progress * loadingMessages.length),
         loadingMessages.length - 1
       );
 
-      splashText.textContent =
-        loadingMessages[messageIndex];
+      splashText.textContent = loadingMessages[index];
     }
 
     if (progress < 1) {
@@ -103,9 +103,7 @@ function finishSplash() {
   splash.classList.add("hide");
   document.body.classList.remove("loading");
 
-  setTimeout(() => {
-    splash.remove();
-  }, 900);
+  setTimeout(() => splash.remove(), 900);
 }
 
 window.addEventListener("load", startSplash, {
@@ -123,7 +121,6 @@ function closeNavigation() {
   if (!navigation) return;
 
   navigation.classList.remove("open");
-
   menuButton?.setAttribute("aria-expanded", "false");
 }
 
@@ -144,26 +141,16 @@ $$(".navigation a").forEach(link => {
   link.addEventListener("click", closeNavigation);
 });
 
-/* Close menu when clicking outside */
-
 document.addEventListener("click", event => {
   if (!navigation || !menuButton) return;
 
-  const clickedInsideNavigation =
-    navigation.contains(event.target);
-
-  const clickedMenuButton =
-    menuButton.contains(event.target);
-
   if (
-    !clickedInsideNavigation &&
-    !clickedMenuButton
+    !navigation.contains(event.target) &&
+    !menuButton.contains(event.target)
   ) {
     closeNavigation();
   }
 });
-
-/* Close menu with Escape */
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -187,7 +174,6 @@ if (
         if (!entry.isIntersecting) return;
 
         entry.target.classList.add("visible");
-
         revealObserver.unobserve(entry.target);
       });
     },
@@ -215,29 +201,22 @@ const header = $("#header");
 let ticking = false;
 
 function updateHeader() {
-  if (!header) return;
-
-  header.classList.toggle(
-    "scrolled",
-    window.scrollY > CONFIG.headerScrollThreshold
-  );
+  if (header) {
+    header.classList.toggle(
+      "scrolled",
+      window.scrollY > CONFIG.headerScrollThreshold
+    );
+  }
 
   ticking = false;
 }
 
-window.addEventListener(
-  "scroll",
-  () => {
-    if (ticking) return;
+window.addEventListener("scroll", () => {
+  if (ticking) return;
 
-    ticking = true;
-
-    requestAnimationFrame(updateHeader);
-  },
-  { passive: true }
-);
-
-/* Initial header state */
+  ticking = true;
+  requestAnimationFrame(updateHeader);
+}, { passive: true });
 
 updateHeader();
 
@@ -253,7 +232,6 @@ function showToast(message) {
   if (!toast) return;
 
   toast.textContent = message;
-
   toast.classList.add("show");
 
   clearTimeout(toastTimer);
@@ -263,10 +241,176 @@ function showToast(message) {
   }, CONFIG.toastDuration);
 }
 
-/* Optional global access for other scripts */
+/* =========================================
+   CART SYSTEM
+   VX / 001 — COOL STATION X
+========================================= */
+
+const CART_STORAGE_KEY = CONFIG.cartStorageKey;
+
+const COOL_STATION_PRODUCT = {
+  id: "cool-station-x",
+  name: "COOL STATION X",
+  code: "VX-001",
+  price: null,
+  quantity: 1,
+  type: "concept"
+};
+
+const addCoolStationButton = $("#addCoolStation");
+
+const cartCount = $("#cartCount");
+const mobileCartCount = $("#mobileCartCount");
+
+/* Read cart safely */
+
+function getCart() {
+  try {
+    const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+    if (!storedCart) return [];
+
+    const parsedCart = JSON.parse(storedCart);
+
+    return Array.isArray(parsedCart) ? parsedCart : [];
+  } catch (error) {
+    console.error("VEXORA: Could not read cart.", error);
+    return [];
+  }
+}
+
+/* Save cart */
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify(cart)
+    );
+
+    return true;
+  } catch (error) {
+    console.error("VEXORA: Could not save cart.", error);
+    showToast("COULD NOT SAVE CART.");
+    return false;
+  }
+}
+
+/* Calculate total quantity */
+
+function getCartQuantity(cart) {
+  return cart.reduce((total, item) => {
+    const quantity = Number(item.quantity) || 1;
+    return total + Math.max(0, quantity);
+  }, 0);
+}
+
+/* Update navigation counters */
+
+function updateCartCount() {
+  const quantity = getCartQuantity(getCart());
+
+  if (cartCount) {
+    cartCount.textContent = quantity;
+  }
+
+  if (mobileCartCount) {
+    mobileCartCount.textContent = quantity;
+  }
+
+  document.documentElement.dataset.cartCount = quantity;
+}
+
+/* Add product */
+
+function addCoolStationToCart() {
+  const cart = getCart();
+
+  const existingProduct = cart.find(
+    item => item.id === COOL_STATION_PRODUCT.id
+  );
+
+  if (existingProduct) {
+    existingProduct.quantity =
+      (Number(existingProduct.quantity) || 1) + 1;
+  } else {
+    cart.push({ ...COOL_STATION_PRODUCT });
+  }
+
+  if (!saveCart(cart)) return;
+
+  updateCartCount();
+
+  showToast("COOL STATION X ADDED TO CART.");
+
+  if (addCoolStationButton) {
+    const originalText = "ADD TO CART";
+
+    addCoolStationButton.classList.add("added");
+
+    const buttonText = addCoolStationButton.querySelector(
+      "[data-button-text]"
+    );
+
+    if (buttonText) {
+      buttonText.textContent = "ADDED TO CART";
+    } else {
+      addCoolStationButton.textContent = "ADDED TO CART";
+    }
+
+    addCoolStationButton.setAttribute(
+      "aria-label",
+      "COOL STATION X added to cart"
+    );
+
+    setTimeout(() => {
+      if (!addCoolStationButton.isConnected) return;
+
+      addCoolStationButton.classList.remove("added");
+
+      if (buttonText?.isConnected) {
+        buttonText.textContent = originalText;
+      } else {
+        addCoolStationButton.textContent = originalText;
+      }
+
+      addCoolStationButton.setAttribute(
+        "aria-label",
+        "Add COOL STATION X to cart"
+      );
+    }, 1600);
+  }
+}
+
+/* Button interaction */
+
+addCoolStationButton?.addEventListener(
+  "click",
+  addCoolStationToCart
+);
+
+/* Sync cart across browser tabs */
+
+window.addEventListener("storage", event => {
+  if (event.key === CART_STORAGE_KEY) {
+    updateCartCount();
+  }
+});
+
+/* Initial cart state */
+
+updateCartCount();
+
+/* =========================================
+   GLOBAL VEXORA API
+========================================= */
 
 window.VEXORA = {
-  showToast
+  showToast,
+  getCart,
+  saveCart,
+  updateCartCount,
+  addCoolStationToCart
 };
 
 /* =========================================
@@ -286,9 +430,7 @@ $$('a[href^="#"]').forEach(link => {
     event.preventDefault();
 
     target.scrollIntoView({
-      behavior: prefersReducedMotion
-        ? "auto"
-        : "smooth",
+      behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "start"
     });
 
