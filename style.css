@@ -1144,3 +1144,104 @@ button {
     transform: none;
   }
 }
+
+/* =========================================
+   VEXORA — CART INTEGRATION
+========================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header-cart {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+  color: var(--white);
+  transition: color .25s;
+}
+
+.header-cart:hover {
+  color: var(--acid);
+}
+
+.cart-count {
+  color: var(--acid);
+}
+
+.cart-symbol {
+  font-size: 13px;
+}
+
+.mobile-cart-link {
+  display: none;
+}
+
+.product-cart-action {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.add-to-cart {
+  width: min(100%, 300px);
+  padding: 18px 20px;
+  background: var(--acid);
+  color: #151911;
+  border: 1px solid var(--acid);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+  transition: .3s;
+}
+
+.add-to-cart:hover {
+  background: #e1ffab;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #c7f36b20;
+}
+
+.add-to-cart:active {
+  transform: scale(.98);
+}
+
+.add-to-cart.added {
+  background: #20291b;
+  color: var(--acid);
+}
+
+.cart-action-note {
+  font: 8px var(--mono);
+  color: var(--muted);
+  letter-spacing: .1em;
+}
+
+@media(max-width: 620px) {
+  .header-actions {
+    gap: 18px;
+  }
+
+  .header-cart {
+    font-size: 8px;
+  }
+
+  .cart-symbol {
+    display: none;
+  }
+
+  .navigation .mobile-cart-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--acid);
+  }
+}
