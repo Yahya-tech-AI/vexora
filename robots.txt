@@ -1,0 +1,12 @@
+# =========================================
+# VEXORA — ROBOTS.TXT
+# Search Engine Crawling Policy
+# =========================================
+
+User-agent: *
+
+# Allow public website crawling
+Allow: /
+
+# Sitemap location
+Sitemap: https://vexora-ps.cc.cd/sitemap.xml
