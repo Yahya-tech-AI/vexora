@@ -11,34 +11,14 @@
   <meta name="author" content="VEXORA">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
-  
-<script>
-  window.addEventListener("error", (event) => {
-    console.error("[VEXORA ERROR]", event.message, event.filename);
-  });
-
-  window.addEventListener("unhandledrejection", (event) => {
-    console.error("[VEXORA MODULE ERROR]", event.reason);
-  });
-</script>
-
-  <!-- Three.js module import map -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      }
-    }
-  </script>
-
   <script src="script.js" defer></script>
-  <script type="module" src="three-scene.js"></script>
 </head>
 
 <body>
@@ -76,8 +56,16 @@
       </div>
 
       <div class="nav-actions">
-        <a href="#product" class="nav-cta">EXPLORE <span>↗</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <a href="#product" class="nav-cta">
+          EXPLORE <span>↗</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
           <span></span>
           <span></span>
         </button>
@@ -110,7 +98,10 @@
           <a href="#product" class="button-primary">
             DISCOVER THE PRODUCT <span>↗</span>
           </a>
-          <a href="#story" class="button-secondary">OUR VISION</a>
+
+          <a href="#story" class="button-secondary">
+            OUR VISION
+          </a>
         </div>
 
         <div class="hero-meta">
@@ -118,6 +109,7 @@
             <span class="meta-number">001</span>
             <span class="meta-label">FIRST CONCEPT</span>
           </div>
+
           <div>
             <span class="meta-number">X</span>
             <span class="meta-label">EXTREME SERIES</span>
@@ -125,27 +117,47 @@
         </div>
       </div>
 
-      <!-- 3D PRODUCT VISUAL -->
+      <!-- STATIC PRODUCT SHOWCASE -->
       <div class="hero-visual">
         <div class="visual-grid"></div>
 
         <div class="visual-top">
           <span>VEXORA® / DESIGN LAB</span>
-          <span>3D CONCEPT MODEL</span>
+          <span>PRODUCT CONCEPT / 001</span>
         </div>
 
-        <div class="visual-orbit"></div>
+        <div class="product-showcase">
+          <div class="showcase-glow"></div>
 
-        <div class="three-stage" id="threeStage">
-          <canvas id="productCanvas" aria-label="Interactive 3D COOL STATION X concept"></canvas>
-
-          <div class="three-loading" id="threeLoading">
-            <span class="loading-dot"></span>
-            BUILDING 3D EXPERIENCE...
+          <div class="showcase-orbit">
+            <span class="orbit-dot"></span>
           </div>
 
-          <div class="three-hint" id="threeHint">
-            DRAG TO ROTATE <span>↗</span>
+          <div class="showcase-product">
+            <div class="showcase-top">
+              <span>VEXORA</span>
+              <span>®</span>
+            </div>
+
+            <div class="showcase-screen">
+              <span class="screen-symbol">X</span>
+              <span class="screen-label">COOL STATION</span>
+            </div>
+
+            <div class="showcase-panel">
+              <span class="panel-light"></span>
+              <span class="panel-light"></span>
+              <span class="panel-light"></span>
+            </div>
+
+            <div class="showcase-base">
+              <span>VX / CSX-001</span>
+            </div>
+          </div>
+
+          <div class="showcase-caption">
+            <span>01 — VEXORA HARDWARE</span>
+            <span>ENGINEERED FOR YOUR SETUP</span>
           </div>
         </div>
 
@@ -154,13 +166,16 @@
             <span class="visual-label">PRODUCT</span>
             <strong>COOL STATION X</strong>
           </div>
+
           <div>
             <span class="visual-label">DESIGN ID</span>
             <strong>VX-CSX-001</strong>
           </div>
         </div>
 
-        <div class="vertical-label">THE NEXT LEVEL OF GAMING.</div>
+        <div class="vertical-label">
+          THE NEXT LEVEL OF GAMING.
+        </div>
       </div>
     </section>
 
@@ -182,6 +197,7 @@
           <span class="eyebrow">01 / THE FIRST DROP</span>
           <h2>MEET THE <span>X.</span></h2>
         </div>
+
         <p>
           One concept. One mission. A cleaner, more organized
           gaming experience.
@@ -191,7 +207,11 @@
       <div class="product-layout">
         <div class="product-copy">
           <span class="product-index">VX / 001</span>
-          <h3>COOL<br><span>STATION X</span></h3>
+
+          <h3>
+            COOL<br>
+            <span>STATION X</span>
+          </h3>
 
           <p>
             Built around the idea of bringing your gaming essentials
@@ -207,12 +227,16 @@
         <div class="product-detail-visual">
           <div class="detail-glow"></div>
           <div class="detail-ring"></div>
+
           <div class="detail-card">
             <span>VEXORA®</span>
             <strong>COOL<br>STATION X</strong>
             <small>CONCEPT / 001</small>
           </div>
-          <span class="detail-caption">DESIGNED FOR YOUR SETUP.</span>
+
+          <span class="detail-caption">
+            DESIGNED FOR YOUR SETUP.
+          </span>
         </div>
       </div>
     </section>
@@ -224,6 +248,7 @@
           <span class="eyebrow">02 / THE CONCEPT</span>
           <h2>BUILT AROUND<br><span>YOUR GAME.</span></h2>
         </div>
+
         <p>
           A concept focused on bringing useful gaming setup
           features together in one place.
@@ -269,7 +294,12 @@
     <section class="manifesto-section">
       <div class="manifesto-inner">
         <span class="eyebrow">03 / THE VEXORA STANDARD</span>
-        <h2>YOUR SETUP<br>DESERVES <span>MORE.</span></h2>
+
+        <h2>
+          YOUR SETUP<br>
+          DESERVES <span>MORE.</span>
+        </h2>
+
         <p>
           Your gaming setup should be more than just a console
           and a controller. It should reflect the way you play.
@@ -285,12 +315,17 @@
       </div>
 
       <div class="story-content">
-        <h2>THE NEXT LEVEL<br>IS <span>BUILT.</span></h2>
+        <h2>
+          THE NEXT LEVEL<br>
+          IS <span>BUILT.</span>
+        </h2>
+
         <p>
           VEXORA is a gaming accessories brand concept focused on
           style, organization, protection and practical functionality.
           We believe the details make the setup.
         </p>
+
         <p>
           Our direction is simple: combine futuristic design,
           premium aesthetics and useful ideas to rethink the
@@ -302,19 +337,36 @@
     <!-- FINAL CTA -->
     <section class="final-cta">
       <div class="cta-glow"></div>
+
       <span class="eyebrow">VEXORA® / THE BEGINNING</span>
-      <h2>READY TO<br><span>LEVEL UP?</span></h2>
+
+      <h2>
+        READY TO<br>
+        <span>LEVEL UP?</span>
+      </h2>
+
       <p>COOL STATION X is the first step.</p>
-      <a href="#home" class="button-primary">BACK TO TOP <span>↑</span></a>
+
+      <a href="#home" class="button-primary">
+        BACK TO TOP <span>↑</span>
+      </a>
     </section>
   </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
-      <a href="#home" class="footer-logo">VEXORA<span>®</span></a>
+      <a href="#home" class="footer-logo">
+        VEXORA<span>®</span>
+      </a>
+
       <p>UPGRADE YOUR SETUP. OWN YOUR GAME.</p>
-      <a href="https://github.com/Yahya-tech-AI/vexora" target="_blank" rel="noopener noreferrer">
+
+      <a
+        href="https://github.com/Yahya-tech-AI/vexora"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         GITHUB ↗
       </a>
     </div>
@@ -332,6 +384,11 @@
   </footer>
 
   <!-- TOAST -->
-  <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
+  <div
+    class="toast-message"
+    id="toastMessage"
+    role="status"
+    aria-live="polite"
+  ></div>
 </body>
 </html>
