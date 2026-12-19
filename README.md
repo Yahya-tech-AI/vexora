@@ -1,129 +1,299 @@
-# VEXORA ⚡
-### Upgrade Your Setup. Own Your Game.
+<div align="center">
 
-> THE NEXT LEVEL OF GAMING.
+# VEXORA® ⚡
 
-**VEXORA** is a premium gaming accessories brand concept focused on bringing style, organization, protection, and functionality to modern gaming setups.
+### UPGRADE YOUR SETUP. OWN YOUR GAME.
 
-Built around futuristic industrial design and practical ideas, VEXORA aims to make gaming spaces feel more refined, organized, and personal.
+**THE NEXT LEVEL OF GAMING.**
+
+[![Website](https://img.shields.io/badge/WEBSITE-LIVE-C7F36B?style=for-the-badge&labelColor=101113)](https://vexora-ps.cc.cd/)
+[![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-C7F36B?style=for-the-badge&labelColor=101113)](#project-status)
+[![Made with](https://img.shields.io/badge/BUILT_WITH-HTML_CSS_JS-C7F36B?style=for-the-badge&labelColor=101113)](#technology-stack)
+
+<br>
+
+*A new direction for gaming accessories.*
+
+</div>
 
 ---
 
-## 🎮 About VEXORA
+## 01 — INTRODUCTION
 
-VEXORA is built around one idea: your gaming setup should be more than just a console and a controller.
+**VEXORA** is an independent gaming accessories brand concept built around a simple belief:
 
-We envision gaming accessories that combine distinctive design, thoughtful functionality, and premium aesthetics.
+> Your gaming setup should be more than just a console and a controller.
 
-Our mission is to bring together industrial-inspired design and practical innovation to create a more considered gaming setup.
+We envision a better gaming environment through thoughtful organization, distinctive industrial-inspired design, and practical functionality.
 
-The brand is currently developing its first product concept: **COOL STATION X**.
+VEXORA combines a futuristic visual identity with a product-first mindset to explore a new generation of gaming accessories.
 
-## 🛍️ Featured Product
+Our journey begins with one product concept.
 
-### COOL — COOL STATION X
+**COOL STATION X.**
 
-**A gaming station concept.**
+---
 
-COOL STATION X is the first product concept under VEXORA. It represents the brand's direction toward combining setup organization, visual design, and practical gaming accessories.
+## 02 — THE FIRST PRODUCT
 
-Its final specifications, functionality, compatibility, and availability have not yet been confirmed.
+<div align="center">
 
-**Product status:** Concept in development.
+### VX / 001
 
-All VEXORA products are concepts unless explicitly stated otherwise. They are not currently available for purchase.
+# COOL STATION X
 
-## ✨ Website Features
+**THE ALL-IN-ONE GAMING STATION CONCEPT.**
 
-- Premium industrial-luxury visual direction
-- Graphite-dark interface with acid-lime accents
-- Responsive website layout
-- Cinematic splash screen
-- Animated hero section
-- Custom CSS product concept artwork
-- Product showcase for COOL STATION X
-- Brand manifesto and design philosophy sections
-- Scroll-triggered reveal animations
-- Custom text selection and scrollbar styling
-- Mobile navigation
-- Demo interest/notification form
-- Reduced-motion accessibility support
+</div>
 
-The current website is a brand showcase, not a functioning online store.
+COOL STATION X is the first hardware concept developed under the VEXORA identity.
 
-## 🧰 Built With
+The concept explores how gaming essentials could come together in one organized station while maintaining a distinctive, premium appearance.
 
-- HTML5
-- CSS3
-- JavaScript
-- SVG
-- Local browser functionality
+### Concept direction
 
-No build tools or package installation are required for the basic website.
+| Category | Direction |
+|---|---|
+| Product | Gaming station |
+| Product code | VX-CSX-001 |
+| Series | EXTREME |
+| Visual identity | Black / Acid Lime |
+| Design direction | Futuristic industrial |
+| Development status | Concept in development |
 
-## 📁 Project Structure
+**Important:** COOL STATION X is not a finalized or commercially available product. Its specifications, compatibility, functionality, pricing, and availability have not been confirmed.
+
+---
+
+## 03 — THE BRAND
+
+### Our Mission
+
+To rethink gaming accessories through a combination of practical ideas, distinctive design, and thoughtful functionality.
+
+### Our Vision
+
+To build a recognizable gaming accessories brand with its own identity, product direction, and design philosophy.
+
+### Our Principles
+
+- **FUNCTION FIRST** — Products should have a clear purpose.
+- **DESIGN ALWAYS** — Every detail contributes to the experience.
+- **BUILT FOR GAMERS** — Understand the setup before designing for it.
+- **THINK DIFFERENT** — Challenge ordinary gaming accessory design.
+
+---
+
+## 04 — WEBSITE EXPERIENCE
+
+The VEXORA website is designed as a premium brand showcase.
+
+### Current Features
+
+- Responsive desktop and mobile layouts.
+- Custom VEXORA splash screen.
+- Animated loading progress.
+- Sticky navigation header.
+- Responsive mobile navigation.
+- Static CSS-based product showcase.
+- COOL STATION X product presentation.
+- Brand manifesto and vision sections.
+- Scroll-triggered reveal animations.
+- Scroll progress indicator.
+- Smooth anchor navigation.
+- Toast notification component.
+- Custom scrollbar and text selection.
+- Reduced-motion accessibility support.
+- Dedicated cart page.
+
+The website focuses on visual storytelling, brand identity, and product presentation.
+
+**The current website is not a functioning commercial storefront.**
+
+---
+
+## 05 — TECHNOLOGY STACK
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Visual design and animations |
+| JavaScript | Navigation and interactions |
+| SVG | Brand iconography |
+| Google Fonts | Manrope and DM Mono |
+| Local Storage | Browser-side functionality where implemented |
+
+### Development Philosophy
+
+- Lightweight frontend architecture.
+- No unnecessary frameworks.
+- No required build process.
+- No unnecessary 3D dependencies.
+- Responsive-first design.
+- Maintainable HTML, CSS, and JavaScript.
+
+---
+
+## 06 — PROJECT STRUCTURE
 
 ```text
 VEXORA/
-├── index.html
-├── style.css
-├── script.js
-└── favicon.svg
+│
+├── index.html          # Main brand website
+├── cart.html           # Cart page
+├── style.css           # Global design system
+├── script.js           # Website interactions
+├── favicon.svg         # VEXORA brand icon
+│
+└── README.md           # Project documentation
 ```
 
-## 🎨 Brand Identity
-
-VEXORA's current visual direction is **Industrial Luxury**: a restrained, premium interface with bold typography, graphite surfaces, and sharp acid-lime accents.
-
-| Element | Value |
-|---|---|
-| Background | `#101113` |
-| Surface | `#181A1D` |
-| Primary Text | `#F2F2ED` |
-| Muted Text | `#92979B` |
-| Acid Lime | `#C7F36B` |
-| Typography | Manrope |
-| Technical Accent Font | DM Mono |
-
-### Brand Personality
-
-- Futuristic
-- Premium
-- Bold
-- Minimalist
-- Industrial-inspired
-- Gaming-focused
-
-### Brand Direction
-
-**Visual identity:** Graphite, off-white, and acid lime.
-
-**Design language:** Clean layouts, strong typography, cinematic transitions, and restrained visual effects.
-
-**Brand philosophy:** Function first. Design always.
-
-## 📌 Project Status
-
-**Development in progress.**
-
-VEXORA is currently an independent brand and website concept.
-
-COOL STATION X is a conceptual product. Product specifications, performance, pricing, suppliers, compatibility, and availability remain subject to research, confirmation, and testing.
-
-## ⚖️ Disclaimer
-
-VEXORA is an independent gaming accessories brand concept. It is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment or PlayStation.
-
-All product names, descriptions, visualizations, and concepts are illustrative unless otherwise stated.
-
-## 👨‍💻 Creator
-
-Created by **Yaya**.
+Additional assets and pages may be added as development progresses.
 
 ---
 
-<p align="center">
-  <strong>VEXORA ⚡</strong><br>
-  UPGRADE YOUR SETUP. OWN YOUR GAME.<br>
-  <em>THE NEXT LEVEL OF GAMING.</em>
-</p>
+## 07 — BRAND DESIGN SYSTEM
+
+VEXORA follows an **Industrial Luxury** design direction.
+
+Dark graphite surfaces, off-white typography, and acid-lime highlights create a distinctive visual identity.
+
+### Color Palette
+
+| Color | Hex | Role |
+|---|---|---|
+| Void Black | `#101113` | Main background |
+| Carbon | `#181A1D` | Surface |
+| Surface Light | `#232629` | Elevated elements |
+| Arctic White | `#F2F2ED` | Primary text |
+| Muted Grey | `#92979B` | Secondary text |
+| Acid Lime | `#C7F36B` | Primary accent |
+
+### Typography
+
+- **Manrope** — Main interface and display typography.
+- **DM Mono** — Technical labels, product codes, and metadata.
+
+### Brand Personality
+
+`FUTURISTIC` · `PREMIUM` · `BOLD` · `MINIMAL` · `INDUSTRIAL`
+
+---
+
+## 08 — GETTING STARTED
+
+Want to explore the project locally?
+
+### Requirements
+
+- A modern web browser.
+- A code editor such as Visual Studio Code.
+- Git (optional).
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Yahya-tech-AI/vexora.git
+```
+
+**2. Enter the project directory**
+
+```bash
+cd vexora
+```
+
+**3. Open the website**
+
+Open `index.html` in your browser.
+
+Alternatively, use the VS Code Live Server extension for local development.
+
+No npm installation or build command is required for the basic frontend.
+
+---
+
+## 09 — PROJECT ROADMAP
+
+VEXORA is being developed in stages.
+
+- [x] Establish brand identity.
+- [x] Define COOL STATION X as the first product concept.
+- [x] Build the initial website.
+- [x] Create the dark industrial design system.
+- [x] Implement responsive navigation.
+- [x] Develop the static product showcase.
+- [x] Remove unnecessary 3D dependencies.
+- [x] Create the dedicated cart page.
+- [ ] Continue website testing and refinement.
+- [ ] Research potential manufacturers and suppliers.
+- [ ] Validate product features and compatibility.
+- [ ] Develop and test a physical prototype.
+- [ ] Finalize product specifications and pricing.
+- [ ] Evaluate commercial launch possibilities.
+
+*Roadmap items are development goals, not confirmed commitments or completed product milestones.*
+
+---
+
+## 10 — PROJECT STATUS
+
+<details>
+<summary><strong>Website Development</strong></summary>
+
+The website is an active frontend project. Its purpose is to introduce the VEXORA identity and present the COOL STATION X concept.
+
+</details>
+
+<details>
+<summary><strong>Product Development</strong></summary>
+
+COOL STATION X remains in the concept and research stage. No final hardware specifications or production arrangements are confirmed.
+
+</details>
+
+<details>
+<summary><strong>Commercial Availability</strong></summary>
+
+VEXORA is not currently accepting product orders. No confirmed release date or retail price has been announced.
+
+</details>
+
+---
+
+## 11 — DISCLAIMER
+
+VEXORA is an independent gaming accessories brand concept.
+
+VEXORA is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment or PlayStation.
+
+All product descriptions, visual representations, names, and concepts are illustrative unless explicitly stated otherwise.
+
+COOL STATION X is a concept under development. Final product specifications, performance, compatibility, pricing, manufacturing, and availability remain unconfirmed.
+
+---
+
+## 12 — THE CREATOR
+
+**Created by Yaya**
+
+An independent developer exploring the intersection of technology, gaming, product design, and entrepreneurship.
+
+**Repository:** [Yahya-tech-AI/vexora](https://github.com/Yahya-tech-AI/vexora)
+
+**Website:** [vexora-ps.cc.cd](https://vexora-ps.cc.cd/)
+
+---
+
+<div align="center">
+
+# VEXORA® ⚡
+
+### UPGRADE YOUR SETUP. OWN YOUR GAME.
+
+**THE NEXT LEVEL OF GAMING.**
+
+<sub>DESIGNED WITH INTENT. BUILT FOR THE NEXT LEVEL.</sub>
+
+</div>
