@@ -1,443 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- CORE -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101113">
 
-  <!-- SEO -->
   <title>VEXORA® — Upgrade Your Setup.</title>
-  <meta
-    name="description"
-    content="Discover COOL STATION X, the first VEXORA gaming hardware concept. Explore a new vision of gaming setup design, style, and functionality."
-  >
+  <meta name="description" content="Discover COOL STATION X, the first VEXORA gaming hardware concept. Upgrade your setup. Own your game.">
+  <meta name="keywords" content="VEXORA, COOL STATION X, PS5 accessories, gaming setup, gaming accessories">
   <meta name="author" content="VEXORA">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://vexora-ps.cc.cd/">
 
-  <!-- OPEN GRAPH -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="VEXORA">
-  <meta property="og:title" content="VEXORA® — Upgrade Your Setup.">
-  <meta
-    property="og:description"
-    content="Discover COOL STATION X — the first VEXORA gaming hardware concept."
-  >
-  <meta property="og:url" content="https://vexora-ps.cc.cd/">
-  <meta property="og:image" content="https://vexora-ps.cc.cd/og-image.jpg">
-  <meta property="og:image:alt" content="VEXORA gaming hardware concept">
-
-  <!-- TWITTER / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VEXORA® — Upgrade Your Setup.">
-  <meta
-    name="twitter:description"
-    content="Discover COOL STATION X, the first VEXORA gaming hardware concept."
-  >
-  <meta name="twitter:image" content="https://vexora-ps.cc.cd/og-image.jpg">
-
-  <!-- FAVICON -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <!-- FONT OPTIMIZATION -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- FONTS -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- STYLES -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- JAVASCRIPT -->
+  <!-- Three.js module import map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
   <script src="script.js" defer></script>
+  <script type="module" src="three-scene.js"></script>
 </head>
 
 <body>
-
-  <!-- SPLASH SCREEN -->
-  <div class="splash" id="splash">
+  <!-- PRELOADER -->
+  <div class="splash-screen" id="splashScreen">
     <div class="splash-content">
       <div class="splash-logo">VEXORA<span>®</span></div>
       <div class="splash-line">
         <div class="splash-progress" id="splashProgress"></div>
       </div>
-      <p id="splashText">INITIALIZING EXPERIENCE...</p>
+      <p class="splash-caption">PREPARING YOUR EXPERIENCE</p>
     </div>
-    <span class="splash-version">SYSTEM VX.001</span>
   </div>
 
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- ANNOUNCEMENT -->
-  <div class="announcement">
-    <span class="status-dot"></span>
-    INTRODUCING THE FIRST VEXORA HARDWARE CONCEPT
-    <span class="announcement-code">VX / 001</span>
+  <div class="announcement-bar">
+    <p>INTRODUCING COOL STATION X <span>—</span> THE NEXT LEVEL STARTS HERE.</p>
   </div>
 
   <!-- HEADER -->
-  <header class="header" id="header">
-
-    <a href="#home" class="logo">VEXORA<span>®</span></a>
-
-    <nav class="navigation" id="navigation">
-      <a href="#product">PRODUCT</a>
-      <a href="#features">DESIGN</a>
-      <a href="#story">ABOUT</a>
-      <a href="cart.html" class="mobile-cart-link">
-        CART <span id="mobileCartCount">00</span>
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar">
+      <a href="#home" class="brand-logo" aria-label="VEXORA home">
+        VEXORA<span>®</span>
       </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#product">PRODUCT</a>
+        <a href="#features">FEATURES</a>
+        <a href="#story">OUR VISION</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#product" class="nav-cta">EXPLORE <span>↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
-
-    <div class="header-actions">
-
-      <a href="cart.html" class="header-cart" aria-label="Open shopping cart">
-        <span>CART</span>
-        <span class="cart-count" id="cartCount">00</span>
-        <span class="cart-symbol">↗</span>
-      </a>
-
-      <button
-        class="menu-button"
-        id="menuButton"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-      </button>
-
-    </div>
-
   </header>
 
   <main>
-
     <!-- HERO -->
-    <section class="hero" id="home">
-
+    <section class="hero-section" id="home">
       <div class="hero-content">
-
         <div class="eyebrow">
-          <span>01</span> / THE FIRST DROP
+          <span class="status-dot"></span>
+          VEXORA HARDWARE / 001
         </div>
 
         <h1>
+          UPGRADE<br>
           YOUR SETUP.<br>
-          <span>REDEFINED.</span>
+          <span>OWN YOUR GAME.</span>
         </h1>
 
         <p class="hero-description">
-          Introducing COOL STATION X.
-          A new vision for gaming hardware,
-          designed to bring your entire setup together.
+          Meet COOL STATION X — a new gaming station concept
+          designed to bring organization, style and functionality
+          to your gaming setup.
         </p>
 
-        <div class="hero-actions">
-          <a href="#product" class="primary-button">
+        <div class="hero-buttons">
+          <a href="#product" class="button-primary">
             DISCOVER THE PRODUCT <span>↗</span>
           </a>
-
-          <a href="#story" class="secondary-button">
-            EXPLORE VEXORA ↓
-          </a>
+          <a href="#story" class="button-secondary">OUR VISION</a>
         </div>
 
-        <div class="hero-information">
-
+        <div class="hero-meta">
           <div>
-            <small>COLLECTION</small>
-            <strong>VX / 001</strong>
+            <span class="meta-number">001</span>
+            <span class="meta-label">FIRST CONCEPT</span>
           </div>
-
           <div>
-            <small>PRODUCT STATUS</small>
-            <strong><span class="status-dot"></span> IN DEVELOPMENT</strong>
+            <span class="meta-number">X</span>
+            <span class="meta-label">EXTREME SERIES</span>
           </div>
-
         </div>
-
       </div>
 
-      <!-- CSS PRODUCT CONCEPT -->
+      <!-- 3D PRODUCT VISUAL -->
       <div class="hero-visual">
-
         <div class="visual-grid"></div>
 
         <div class="visual-top">
-          <span>VEXORA INDUSTRIES</span>
-          <span>PRODUCT STUDY / 001</span>
+          <span>VEXORA® / DESIGN LAB</span>
+          <span>3D CONCEPT MODEL</span>
         </div>
 
         <div class="visual-orbit"></div>
-        <div class="visual-orbit orbit-two"></div>
 
-        <div class="cool-station">
+        <div class="three-stage" id="threeStage">
+          <canvas id="productCanvas" aria-label="Interactive 3D COOL STATION X concept"></canvas>
 
-          <div class="station-cap"></div>
-
-          <div class="station-main">
-
-            <div class="station-glow"></div>
-
-            <div class="station-vents">
-              <i></i><i></i><i></i><i></i>
-            </div>
-
-            <div class="station-logo">VX</div>
-
+          <div class="three-loading" id="threeLoading">
+            <span class="loading-dot"></span>
+            BUILDING 3D EXPERIENCE...
           </div>
 
-          <div class="station-base">
-            <span></span>
-            <span></span>
+          <div class="three-hint" id="threeHint">
+            DRAG TO ROTATE <span>↗</span>
           </div>
-
-          <div class="station-light"></div>
-
         </div>
 
         <div class="visual-bottom">
-          <span>COOL STATION X</span>
-          <span>CONCEPT RENDER</span>
+          <div>
+            <span class="visual-label">PRODUCT</span>
+            <strong>COOL STATION X</strong>
+          </div>
+          <div>
+            <span class="visual-label">DESIGN ID</span>
+            <strong>VX-CSX-001</strong>
+          </div>
         </div>
 
-        <div class="vertical-label">
-          ENGINEERED FOR YOUR SETUP
-        </div>
-
+        <div class="vertical-label">THE NEXT LEVEL OF GAMING.</div>
       </div>
-
-      <div class="hero-footer">
-        <span>DESIGNED WITH INTENTION</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-        <span>VEXORA® 2026</span>
-      </div>
-
     </section>
 
     <!-- MARQUEE -->
-    <section class="marquee">
+    <section class="marquee-section" aria-label="VEXORA brand statement">
       <div class="marquee-track">
-        <span>UPGRADE YOUR SETUP</span>
-        <b>✳</b>
-        <span>OWN YOUR GAME</span>
-        <b>✳</b>
-        <span>UPGRADE YOUR SETUP</span>
-        <b>✳</b>
-        <span>OWN YOUR GAME</span>
-        <b>✳</b>
+        <span>UPGRADE YOUR SETUP</span><span>✳</span>
+        <span>OWN YOUR GAME</span><span>✳</span>
+        <span>THE NEXT LEVEL</span><span>✳</span>
+        <span>UPGRADE YOUR SETUP</span><span>✳</span>
+        <span>OWN YOUR GAME</span><span>✳</span>
       </div>
     </section>
 
     <!-- PRODUCT -->
-    <section class="product section-padding" id="product">
-
-      <div class="section-heading reveal">
-        <div class="eyebrow"><span>02</span> / THE FLAGSHIP</div>
-        <span class="section-code">ONE PRODUCT. ONE PURPOSE.</span>
+    <section class="product-section section-padding" id="product">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / THE FIRST DROP</span>
+          <h2>MEET THE <span>X.</span></h2>
+        </div>
+        <p>
+          One concept. One mission. A cleaner, more organized
+          gaming experience.
+        </p>
       </div>
 
       <div class="product-layout">
-
-        <div class="product-art reveal">
-
-          <div class="product-art-label">
-            <span>VX / 001</span>
-            <span>COOL STATION X</span>
-          </div>
-
-          <div class="product-art-device">
-            <div class="device-cap"></div>
-            <div class="device-body">
-              <div class="device-symbol">V</div>
-              <div class="device-slits">
-                <i></i><i></i><i></i><i></i>
-              </div>
-              <div class="device-edge-light"></div>
-            </div>
-            <div class="device-foot"></div>
-          </div>
-
-          <div class="product-art-bottom">
-            <span>FORM STUDY / 001</span>
-            <span>VEXORA LABS</span>
-          </div>
-
-        </div>
-
-        <div class="product-description reveal">
-
-          <div class="eyebrow">VX / PRODUCT 001</div>
-
-          <h2>COOL<br><span>STATION X.</span></h2>
-
-          <h3>A home base for your gaming setup.</h3>
+        <div class="product-copy">
+          <span class="product-index">VX / 001</span>
+          <h3>COOL<br><span>STATION X</span></h3>
 
           <p>
-            A unified gaming station concept exploring cooling,
-            organization and controller storage in one considered
-            design.
+            Built around the idea of bringing your gaming essentials
+            together in one organized station. COOL STATION X is
+            VEXORA's first hardware concept.
           </p>
 
-          <div class="product-properties">
-            <div>01 — GAMING STATION CONCEPT</div>
-            <div>02 — GRAPHITE DESIGN DIRECTION</div>
-            <div>03 — FUNCTION-FOCUSED FORM</div>
-          </div>
-
-          <!-- PRODUCT AVAILABILITY -->
-          <div class="product-bottom">
-
-            <div>
-              <small>AVAILABILITY</small>
-              <strong>IN DEVELOPMENT</strong>
-            </div>
-
-            <div>
-              <small>PRICE</small>
-              <strong>NOT ANNOUNCED</strong>
-            </div>
-
-          </div>
-
-          <!-- ADD TO CART -->
-          <div class="product-cart-action">
-
-            <button
-              type="button"
-              class="add-to-cart"
-              id="addCoolStation"
-            >
-              <span>ADD TO CART</span>
-              <span>+</span>
-            </button>
-
-            <span class="cart-action-note">
-              SAVE THIS CONCEPT TO YOUR CART
-            </span>
-
-          </div>
-
-          <small class="disclaimer">
-            Concept product only. Not currently available for purchase.
-            Final specifications and performance remain unverified.
-            Adding this product to your cart does not place an order.
-          </small>
-
+          <a href="#features" class="text-link">
+            EXPLORE THE CONCEPT <span>↗</span>
+          </a>
         </div>
 
+        <div class="product-detail-visual">
+          <div class="detail-glow"></div>
+          <div class="detail-ring"></div>
+          <div class="detail-card">
+            <span>VEXORA®</span>
+            <strong>COOL<br>STATION X</strong>
+            <small>CONCEPT / 001</small>
+          </div>
+          <span class="detail-caption">DESIGNED FOR YOUR SETUP.</span>
+        </div>
       </div>
-
-    </section>
-
-    <!-- MANIFESTO -->
-    <section class="manifesto" id="story">
-
-      <div class="manifesto-content reveal">
-
-        <div class="eyebrow">
-          <span>03</span> / THE VEXORA PHILOSOPHY
-        </div>
-
-        <h2>
-          LESS CLUTTER.<br>
-          MORE <span>INTENTION.</span>
-        </h2>
-
-        <div class="manifesto-bottom">
-
-          <p>
-            Gaming hardware should be more than something
-            sitting on your desk. It should become part of
-            your environment.
-            <br><br>
-            We believe in thoughtful design, functional
-            innovation and creating a better relationship
-            between the player and their setup.
-          </p>
-
-          <div>
-            BUILT AROUND THE PLAYER.<br>
-            DESIGNED FOR THE SPACE.
-          </div>
-
-        </div>
-
-      </div>
-
     </section>
 
     <!-- FEATURES -->
-    <section class="features section-padding" id="features">
-
-      <div class="section-heading reveal">
-        <div class="eyebrow"><span>04</span> / DESIGN DIRECTION</div>
-        <span class="section-code">THE THINKING BEHIND VX / 001</span>
+    <section class="features-section section-padding" id="features">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / THE CONCEPT</span>
+          <h2>BUILT AROUND<br><span>YOUR GAME.</span></h2>
+        </div>
+        <p>
+          A concept focused on bringing useful gaming setup
+          features together in one place.
+        </p>
       </div>
 
-      <div class="feature-grid">
-
-        <article class="feature-card reveal">
+      <div class="features-grid">
+        <article class="feature-card">
           <span class="feature-number">01</span>
-          <div class="feature-icon">⌗</div>
-          <h3>ONE HOME BASE</h3>
-          <p>
-            A unified concept for bringing essential gaming
-            setup accessories together.
-          </p>
-        </article>
-
-        <article class="feature-card reveal">
-          <span class="feature-number">02</span>
           <div class="feature-icon">◉</div>
-          <h3>FUNCTION FIRST</h3>
-          <p>
-            Every proposed feature should serve a real
-            purpose in the gaming experience.
-          </p>
+          <h3>COOLING</h3>
+          <p>A cooling-focused design concept for your console setup.</p>
+          <span class="feature-tag">THERMAL CONCEPT</span>
         </article>
 
-        <article class="feature-card reveal">
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <div class="feature-icon">⌁</div>
+          <h3>ORGANIZATION</h3>
+          <p>A dedicated place for gaming essentials and accessories.</p>
+          <span class="feature-tag">SMART STORAGE</span>
+        </article>
+
+        <article class="feature-card">
           <span class="feature-number">03</span>
-          <div class="feature-icon">◇</div>
-          <h3>SPACE CONSCIOUS</h3>
-          <p>
-            A clean and considered footprint that complements
-            a modern gaming environment.
-          </p>
+          <div class="feature-icon">⌘</div>
+          <h3>FUNCTIONALITY</h3>
+          <p>A setup concept designed around convenience and usability.</p>
+          <span class="feature-tag">SETUP READY</span>
         </article>
 
+        <article class="feature-card">
+          <span class="feature-number">04</span>
+          <div class="feature-icon">✳</div>
+          <h3>DESIGN</h3>
+          <p>Dark surfaces and acid-lime details with a bold identity.</p>
+          <span class="feature-tag">VEXORA DESIGN</span>
+        </article>
       </div>
-
-      <p class="feature-note">
-        DESIGN INTENT ONLY — NOT VERIFIED PRODUCT SPECIFICATIONS.
-      </p>
-
     </section>
 
+    <!-- MANIFESTO -->
+    <section class="manifesto-section">
+      <div class="manifesto-inner">
+        <span class="eyebrow">03 / THE VEXORA STANDARD</span>
+        <h2>YOUR SETUP<br>DESERVES <span>MORE.</span></h2>
+        <p>
+          Your gaming setup should be more than just a console
+          and a controller. It should reflect the way you play.
+        </p>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section section-padding" id="story">
+      <div class="story-label">
+        <span class="eyebrow">04 / WHY VEXORA</span>
+        <span class="story-index">EST. 2026 / CONCEPT BRAND</span>
+      </div>
+
+      <div class="story-content">
+        <h2>THE NEXT LEVEL<br>IS <span>BUILT.</span></h2>
+        <p>
+          VEXORA is a gaming accessories brand concept focused on
+          style, organization, protection and practical functionality.
+          We believe the details make the setup.
+        </p>
+        <p>
+          Our direction is simple: combine futuristic design,
+          premium aesthetics and useful ideas to rethink the
+          gaming space.
+        </p>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="cta-glow"></div>
+      <span class="eyebrow">VEXORA® / THE BEGINNING</span>
+      <h2>READY TO<br><span>LEVEL UP?</span></h2>
+      <p>COOL STATION X is the first step.</p>
+      <a href="#home" class="button-primary">BACK TO TOP <span>↑</span></a>
+    </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer">
-
-    <a href="#home" class="logo">VEXORA<span>®</span></a>
-
-    <p>UPGRADE YOUR SETUP. OWN YOUR GAME.</p>
-
-    <div>
-      <span>© 2026 VEXORA</span>
-      <a href="#home">BACK TO TOP ↑</a>
-      <a href="cart.html">YOUR CART ↗</a>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a href="#home" class="footer-logo">VEXORA<span>®</span></a>
+      <p>UPGRADE YOUR SETUP. OWN YOUR GAME.</p>
+      <a href="https://github.com/Yahya-tech-AI/vexora" target="_blank" rel="noopener noreferrer">
+        GITHUB ↗
+      </a>
     </div>
 
+    <div class="footer-bottom">
+      <span>© 2026 VEXORA. ALL RIGHTS RESERVED.</span>
+      <span>AN INDEPENDENT GAMING BRAND CONCEPT.</span>
+    </div>
+
+    <p class="concept-disclaimer">
+      COOL STATION X is a product concept in development.
+      Features and final specifications have not been confirmed.
+      This website does not currently accept orders.
+    </p>
   </footer>
 
-  <div class="toast" id="toast"></div>
-
+  <!-- TOAST -->
+  <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
 </body>
 </html>
