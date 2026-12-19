@@ -1,15 +1,12 @@
-
 /* =========================================
    VEXORA — GLOBAL JAVASCRIPT
-   Splash • Navigation • Reveal • Cart
+   Splash • Navigation • Reveal • Scroll
    VX / 001 — COOL STATION X
 ========================================= */
 
 "use strict";
 
-/* =========================================
-   DOM UTILITIES
-========================================= */
+/* DOM UTILITIES */
 
 const $ = (selector, root = document) =>
   root.querySelector(selector);
@@ -17,29 +14,24 @@ const $ = (selector, root = document) =>
 const $$ = (selector, root = document) =>
   [...root.querySelectorAll(selector)];
 
-/* =========================================
-   GLOBAL SETTINGS
-========================================= */
+/* CONFIGURATION */
 
 const CONFIG = {
   splashDuration: 2200,
   toastDuration: 3000,
   revealThreshold: 0.12,
-  headerScrollThreshold: 40,
-  cartStorageKey: "nexgrip_cart_v1"
+  headerScrollThreshold: 40
 };
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-/* =========================================
-   SPLASH SCREEN
-========================================= */
+/* SPLASH SCREEN */
 
-const splash = $("#splash");
-const splashProgress = $("#splashProgress");
-const splashText = $("#splashText");
+const splash = $("#splashScreen");
+const splashProgress = $(".splash-progress");
+const splashText = $(".splash-caption");
 
 const loadingMessages = [
   "INITIALIZING EXPERIENCE...",
@@ -50,6 +42,20 @@ const loadingMessages = [
 ];
 
 document.body.classList.add("loading");
+
+function finishSplash() {
+  if (!splash) {
+    document.body.classList.remove("loading");
+    return;
+  }
+
+  splash.classList.add("hide");
+  document.body.classList.remove("loading");
+
+  setTimeout(() => {
+    splash.remove();
+  }, 900);
+}
 
 function startSplash() {
   if (!splash) {
@@ -94,34 +100,24 @@ function startSplash() {
   requestAnimationFrame(updateSplash);
 }
 
-function finishSplash() {
-  if (!splash) {
-    document.body.classList.remove("loading");
-    return;
-  }
-
-  splash.classList.add("hide");
-  document.body.classList.remove("loading");
-
-  setTimeout(() => splash.remove(), 900);
-}
-
 window.addEventListener("load", startSplash, {
   once: true
 });
 
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
+/* MOBILE NAVIGATION */
 
-const menuButton = $("#menuButton");
-const navigation = $("#navigation");
+const menuButton = $("#menuToggle");
+const navigation = $("#navLinks");
 
 function closeNavigation() {
   if (!navigation) return;
 
   navigation.classList.remove("open");
-  menuButton?.setAttribute("aria-expanded", "false");
+
+  menuButton?.setAttribute(
+    "aria-expanded",
+    "false"
+  );
 }
 
 function toggleNavigation() {
@@ -135,9 +131,12 @@ function toggleNavigation() {
   );
 }
 
-menuButton?.addEventListener("click", toggleNavigation);
+menuButton?.addEventListener(
+  "click",
+  toggleNavigation
+);
 
-$$(".navigation a").forEach(link => {
+$$(".nav-links a").forEach(link => {
   link.addEventListener("click", closeNavigation);
 });
 
@@ -158,9 +157,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-/* =========================================
-   SCROLL REVEAL
-========================================= */
+/* SCROLL REVEAL */
 
 const revealElements = $$(".reveal");
 
@@ -192,11 +189,9 @@ if (
   });
 }
 
-/* =========================================
-   HEADER SCROLL EFFECT
-========================================= */
+/* HEADER SCROLL EFFECT */
 
-const header = $("#header");
+const header = $(".site-header");
 
 let ticking = false;
 
@@ -220,11 +215,39 @@ window.addEventListener("scroll", () => {
 
 updateHeader();
 
-/* =========================================
-   TOAST NOTIFICATIONS
-========================================= */
+/* SCROLL PROGRESS */
 
-const toast = $("#toast");
+const scrollProgress = $("#scrollProgress");
+
+function updateScrollProgress() {
+  if (!scrollProgress) return;
+
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollableHeight > 0
+    ? (window.scrollY / scrollableHeight) * 100
+    : 0;
+
+  scrollProgress.style.width = `${progress}%`;
+}
+
+window.addEventListener(
+  "scroll",
+  updateScrollProgress,
+  { passive: true }
+);
+
+window.addEventListener(
+  "resize",
+  updateScrollProgress
+);
+
+updateScrollProgress();
+
+/* TOAST NOTIFICATIONS */
+
+const toast = $("#toastMessage");
 
 let toastTimer = null;
 
@@ -241,181 +264,7 @@ function showToast(message) {
   }, CONFIG.toastDuration);
 }
 
-/* =========================================
-   CART SYSTEM
-   VX / 001 — COOL STATION X
-========================================= */
-
-const CART_STORAGE_KEY = CONFIG.cartStorageKey;
-
-const COOL_STATION_PRODUCT = {
-  id: "cool-station-x",
-  name: "COOL STATION X",
-  code: "VX-001",
-  price: null,
-  quantity: 1,
-  type: "concept"
-};
-
-const addCoolStationButton = $("#addCoolStation");
-
-const cartCount = $("#cartCount");
-const mobileCartCount = $("#mobileCartCount");
-
-/* Read cart safely */
-
-function getCart() {
-  try {
-    const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-
-    if (!storedCart) return [];
-
-    const parsedCart = JSON.parse(storedCart);
-
-    return Array.isArray(parsedCart) ? parsedCart : [];
-  } catch (error) {
-    console.error("VEXORA: Could not read cart.", error);
-    return [];
-  }
-}
-
-/* Save cart */
-
-function saveCart(cart) {
-  try {
-    localStorage.setItem(
-      CART_STORAGE_KEY,
-      JSON.stringify(cart)
-    );
-
-    return true;
-  } catch (error) {
-    console.error("VEXORA: Could not save cart.", error);
-    showToast("COULD NOT SAVE CART.");
-    return false;
-  }
-}
-
-/* Calculate total quantity */
-
-function getCartQuantity(cart) {
-  return cart.reduce((total, item) => {
-    const quantity = Number(item.quantity) || 1;
-    return total + Math.max(0, quantity);
-  }, 0);
-}
-
-/* Update navigation counters */
-
-function updateCartCount() {
-  const quantity = getCartQuantity(getCart());
-
-  if (cartCount) {
-    cartCount.textContent = quantity;
-  }
-
-  if (mobileCartCount) {
-    mobileCartCount.textContent = quantity;
-  }
-
-  document.documentElement.dataset.cartCount = quantity;
-}
-
-/* Add product */
-
-function addCoolStationToCart() {
-  const cart = getCart();
-
-  const existingProduct = cart.find(
-    item => item.id === COOL_STATION_PRODUCT.id
-  );
-
-  if (existingProduct) {
-    existingProduct.quantity =
-      (Number(existingProduct.quantity) || 1) + 1;
-  } else {
-    cart.push({ ...COOL_STATION_PRODUCT });
-  }
-
-  if (!saveCart(cart)) return;
-
-  updateCartCount();
-
-  showToast("COOL STATION X ADDED TO CART.");
-
-  if (addCoolStationButton) {
-    const originalText = "ADD TO CART";
-
-    addCoolStationButton.classList.add("added");
-
-    const buttonText = addCoolStationButton.querySelector(
-      "[data-button-text]"
-    );
-
-    if (buttonText) {
-      buttonText.textContent = "ADDED TO CART";
-    } else {
-      addCoolStationButton.textContent = "ADDED TO CART";
-    }
-
-    addCoolStationButton.setAttribute(
-      "aria-label",
-      "COOL STATION X added to cart"
-    );
-
-    setTimeout(() => {
-      if (!addCoolStationButton.isConnected) return;
-
-      addCoolStationButton.classList.remove("added");
-
-      if (buttonText?.isConnected) {
-        buttonText.textContent = originalText;
-      } else {
-        addCoolStationButton.textContent = originalText;
-      }
-
-      addCoolStationButton.setAttribute(
-        "aria-label",
-        "Add COOL STATION X to cart"
-      );
-    }, 1600);
-  }
-}
-
-/* Button interaction */
-
-addCoolStationButton?.addEventListener(
-  "click",
-  addCoolStationToCart
-);
-
-/* Sync cart across browser tabs */
-
-window.addEventListener("storage", event => {
-  if (event.key === CART_STORAGE_KEY) {
-    updateCartCount();
-  }
-});
-
-/* Initial cart state */
-
-updateCartCount();
-
-/* =========================================
-   GLOBAL VEXORA API
-========================================= */
-
-window.VEXORA = {
-  showToast,
-  getCart,
-  saveCart,
-  updateCartCount,
-  addCoolStationToCart
-};
-
-/* =========================================
-   SMOOTH ANCHOR SCROLLING
-========================================= */
+/* SMOOTH ANCHOR SCROLLING */
 
 $$('a[href^="#"]').forEach(link => {
   link.addEventListener("click", event => {
@@ -430,7 +279,9 @@ $$('a[href^="#"]').forEach(link => {
     event.preventDefault();
 
     target.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
+      behavior: prefersReducedMotion
+        ? "auto"
+        : "smooth",
       block: "start"
     });
 
@@ -438,9 +289,7 @@ $$('a[href^="#"]').forEach(link => {
   });
 });
 
-/* =========================================
-   RESPONSIVE NAVIGATION RESET
-========================================= */
+/* RESPONSIVE NAVIGATION RESET */
 
 const mobileBreakpoint = window.matchMedia(
   "(min-width: 621px)"
@@ -452,9 +301,7 @@ mobileBreakpoint.addEventListener?.("change", event => {
   }
 });
 
-/* =========================================
-   IMAGE LOADING ENHANCEMENT
-========================================= */
+/* IMAGE LOADING ENHANCEMENT */
 
 $$("img").forEach(img => {
   if (img.complete && img.naturalWidth > 0) {
@@ -467,9 +314,14 @@ $$("img").forEach(img => {
   }, { once: true });
 });
 
-/* =========================================
-   PAGE INITIALIZATION
-========================================= */
+/* GLOBAL VEXORA API */
+
+window.VEXORA = {
+  showToast,
+  closeNavigation
+};
+
+/* PAGE INITIALIZATION */
 
 document.documentElement.classList.add("js-enabled");
 
