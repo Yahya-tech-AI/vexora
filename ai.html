@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101113">
+
+  <title>VEXORA® AI — Intelligence Redefined</title>
+
+  <meta name="description" content="Meet VEXORA AI, your intelligent assistant for everything gaming and beyond.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="ai.css">
+  <script src="ai.js" defer></script>
+</head>
+
+<body>
+
+  <div class="ai-app">
+
+    <aside class="ai-sidebar">
+      <a href="index.html" class="brand">
+        VEXORA<span>®</span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <button class="new-chat" id="newChat">
+        <span>＋</span> New conversation
+      </button>
+
+      <div class="sidebar-label">INTELLIGENCE MODES</div>
+
+      <button class="mode-button active" data-mode="general">
+        <span>◈</span> General intelligence
+      </button>
+
+      <button class="mode-button" data-mode="gaming">
+        <span>⌘</span> Gaming intelligence
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          VEXORA SYSTEM
+          <span class="status-version">01.0</span>
+        </div>
+
+        <a href="index.html" class="back-link">
+          ← Back to VEXORA
+        </a>
+      </div>
+    </aside>
+
+    <main class="ai-main">
+
+      <header class="ai-header">
+        <div>
+          <span class="eyebrow">VX / AI-001</span>
+          <h2>VEXORA <span>AI</span></h2>
+        </div>
+
+        <div class="header-status">
+          <span class="status-dot"></span>
+          AI WORKSPACE
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+
+        <div class="welcome" id="welcome">
+          <div class="ai-symbol">V<span>X</span></div>
+
+          <span class="eyebrow">INTELLIGENCE REDEFINED</span>
+
+          <h1>THINK BEYOND.<br><span>GO FURTHER.</span></h1>
+
+          <p>
+            Your intelligent assistant for ideas, knowledge,
+            creativity, technology and gaming.
+          </p>
+
+          <div class="suggestions">
+            <button data-prompt="Help me build a gaming setup.">
+              <span>⌘</span>
+              Build a gaming setup
+            </button>
+
+            <button data-prompt="Teach me Python programming.">
+              <span>⌘</span>
+              Learn programming
+            </button>
+
+            <button data-prompt="Give me an interesting technology idea.">
+              <span>⌘</span>
+              Explore an idea
+            </button>
+
+            <button data-prompt="What can you tell me about VEXORA?">
+              <span>⌘</span>
+              Explore VEXORA
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+      </section>
+
+      <footer class="composer-section">
+        <form id="chatForm" class="composer">
+
+          <textarea
+            id="userInput"
+            placeholder="Ask VEXORA AI anything..."
+            rows="1"
+            maxlength="6000"
+            required
+          ></textarea>
+
+          <button type="submit" id="sendButton" aria-label="Send message">
+            ↑
+          </button>
+
+        </form>
+
+        <div class="composer-info">
+          <span>VEXORA AI · VX / 001</span>
+          <span>AI CAN MAKE MISTAKES. VERIFY IMPORTANT INFORMATION.</span>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

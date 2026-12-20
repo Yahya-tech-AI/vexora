@@ -1,280 +1,230 @@
-<div align="center">
-
-# VEXORA® ⚡
-
+# VEXORA®
 ### UPGRADE YOUR SETUP. OWN YOUR GAME.
 
-**THE NEXT LEVEL OF GAMING.**
-
-[![Website](https://img.shields.io/badge/WEBSITE-LIVE-C7F36B?style=for-the-badge&labelColor=101113)](https://vexora-ps.cc.cd/)
-[![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-C7F36B?style=for-the-badge&labelColor=101113)](#project-status)
-[![Made with](https://img.shields.io/badge/BUILT_WITH-HTML_CSS_JS-C7F36B?style=for-the-badge&labelColor=101113)](#technology-stack)
-
-<br>
-
-*A new direction for gaming accessories.*
-
-</div>
+<p align="center">
+  <strong>THE NEXT LEVEL OF GAMING.</strong>
+  <br>
+  <code>VX / 001</code> · <code>VX / AI-001</code>
+</p>
 
 ---
 
-## 01 — INTRODUCTION
+## ◈ ABOUT VEXORA
 
-**VEXORA** is an independent gaming accessories brand concept built around a simple belief:
+VEXORA is a premium gaming accessories and technology brand concept focused on bringing together **style, organization, protection, functionality, and intelligence**.
 
-> Your gaming setup should be more than just a console and a controller.
+Built around futuristic industrial design and practical innovation, VEXORA aims to create a unified ecosystem combining gaming hardware and AI-powered technology.
 
-We envision a better gaming environment through thoughtful organization, distinctive industrial-inspired design, and practical functionality.
+**OUR PRINCIPLES**
 
-VEXORA combines a futuristic visual identity with a product-first mindset to explore a new generation of gaming accessories.
-
-Our journey begins with one product concept.
-
-**COOL STATION X.**
-
----
-
-## 02 — THE FIRST PRODUCT
-
-<div align="center">
-
-### VX / 001
-
-# COOL STATION X
-
-**THE ALL-IN-ONE GAMING STATION CONCEPT.**
-
-</div>
-
-COOL STATION X is the first hardware concept developed under the VEXORA identity.
-
-The concept explores how gaming essentials could come together in one organized station while maintaining a distinctive, premium appearance.
-
-### Concept direction
-
-| Category | Direction |
-|---|---|
-| Product | Gaming station |
-| Product code | VX-CSX-001 |
-| Series | EXTREME |
-| Visual identity | Black / Acid Lime |
-| Design direction | Futuristic industrial |
-| Development status | Concept in development |
-
-**Important:** COOL STATION X is not a finalized or commercially available product. Its specifications, compatibility, functionality, pricing, and availability have not been confirmed.
+- DESIGN — Futuristic aesthetics.
+- FUNCTIONALITY — Practical gaming solutions.
+- INNOVATION — Technology-driven experiences.
+- INTELLIGENCE — AI-powered capabilities.
 
 ---
 
-## 03 — THE BRAND
+## ⚡ COOL STATION X
 
-### Our Mission
+### VX / 001 — EXTREME SERIES
 
-To rethink gaming accessories through a combination of practical ideas, distinctive design, and thoughtful functionality.
+The first VEXORA MVP concept.
 
-### Our Vision
+An all-in-one PS5 gaming station concept designed to improve gaming organization, accessibility and functionality.
 
-To build a recognizable gaming accessories brand with its own identity, product direction, and design philosophy.
+**CONCEPT FEATURES**
 
-### Our Principles
-
-- **FUNCTION FIRST** — Products should have a clear purpose.
-- **DESIGN ALWAYS** — Every detail contributes to the experience.
-- **BUILT FOR GAMERS** — Understand the setup before designing for it.
-- **THINK DIFFERENT** — Challenge ordinary gaming accessory design.
-
----
-
-## 04 — WEBSITE EXPERIENCE
-
-The VEXORA website is designed as a premium brand showcase.
-
-### Current Features
-
-- Responsive desktop and mobile layouts.
-- Custom VEXORA splash screen.
-- Animated loading progress.
-- Sticky navigation header.
-- Responsive mobile navigation.
-- Static CSS-based product showcase.
-- COOL STATION X product presentation.
-- Brand manifesto and vision sections.
-- Scroll-triggered reveal animations.
-- Scroll progress indicator.
-- Smooth anchor navigation.
-- Toast notification component.
-- Custom scrollbar and text selection.
-- Reduced-motion accessibility support.
-- Dedicated cart page.
-
-The website focuses on visual storytelling, brand identity, and product presentation.
-
-**The current website is not a functioning commercial storefront.**
+- Cooling system
+- Controller charging
+- Accessory storage
+- Headset holder
+- USB connectivity
+- Acid Lime accents
 
 ---
 
-## 05 — TECHNOLOGY STACK
+## 🧠 VEXORA AI
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Visual design and animations |
-| JavaScript | Navigation and interactions |
-| SVG | Brand iconography |
-| Google Fonts | Manrope and DM Mono |
-| Local Storage | Browser-side functionality where implemented |
+### INTELLIGENCE. REDEFINED.
 
-### Development Philosophy
+**VX / AI-001**
 
-- Lightweight frontend architecture.
-- No unnecessary frameworks.
-- No required build process.
-- No unnecessary 3D dependencies.
-- Responsive-first design.
-- Maintainable HTML, CSS, and JavaScript.
+VEXORA AI is an integrated artificial intelligence assistant built directly into the VEXORA website.
+
+Combining general-purpose intelligence with specialized gaming assistance, VEXORA AI extends the brand beyond physical gaming hardware.
+
+### INTELLIGENCE MODES
+
+| Mode | Capabilities |
+|:---|:---|
+| GENERAL | Coding, research, writing, learning and problem-solving |
+| GAMING | Gaming setups, PlayStation, hardware and accessories |
+
+### AI TECHNOLOGY
+
+- OpenRouter API
+- Configurable AI models
+- Secure server-side communication
+- Dedicated AI workspace
+- Floating AI assistant
+- Conversation-based interactions
 
 ---
 
-## 06 — PROJECT STRUCTURE
+## 🎨 BRAND IDENTITY
+
+### COLOR SYSTEM
+
+| COLOR | HEX |
+|:---|:---|
+| VOID BLACK | `#101113` |
+| ACID LIME | `#C7F36B` |
+| ARCTIC WHITE | `#F2F2ED` |
+
+### TYPOGRAPHY
+
+- **MANROPE** — Primary typography.
+- **DM MONO** — Technical typography.
+
+### DESIGN LANGUAGE
+
+- Futuristic industrial
+- Minimalist interfaces
+- Premium hardware aesthetics
+- Black surfaces
+- Acid Lime highlights
+
+---
+
+## 💻 TECHNOLOGY STACK
+
+**FRONTEND**
+- HTML5
+- CSS3
+- JavaScript
+
+**AI INFRASTRUCTURE**
+- OpenRouter
+- JavaScript Fetch API
+- Server-side API functions
+
+**DEPLOYMENT**
+- Vercel
+- GitHub
+
+---
+
+## 📁 PROJECT STRUCTURE
 
 ```text
 VEXORA/
 │
-├── index.html          # Main brand website
-├── cart.html           # Cart page
-├── style.css           # Global design system
-├── script.js           # Website interactions
-├── favicon.svg         # VEXORA brand icon
+├── index.html
+├── style.css
+├── script.js
+├── favicon.svg
 │
-└── README.md           # Project documentation
+├── ai.html
+├── ai.css
+├── ai.js
+├── ai-widget.js
+│
+├── api/
+│   └── chat.js
+│
+├── .gitignore
+├── .env.example
+└── README.md
 ```
 
-Additional assets and pages may be added as development progresses.
-
 ---
 
-## 07 — BRAND DESIGN SYSTEM
+## ⚙️ CONFIGURATION
 
-VEXORA follows an **Industrial Luxury** design direction.
+VEXORA AI uses OpenRouter for AI model access.
 
-Dark graphite surfaces, off-white typography, and acid-lime highlights create a distinctive visual identity.
+Required environment variables:
 
-### Color Palette
-
-| Color | Hex | Role |
-|---|---|---|
-| Void Black | `#101113` | Main background |
-| Carbon | `#181A1D` | Surface |
-| Surface Light | `#232629` | Elevated elements |
-| Arctic White | `#F2F2ED` | Primary text |
-| Muted Grey | `#92979B` | Secondary text |
-| Acid Lime | `#C7F36B` | Primary accent |
-
-### Typography
-
-- **Manrope** — Main interface and display typography.
-- **DM Mono** — Technical labels, product codes, and metadata.
-
-### Brand Personality
-
-`FUTURISTIC` · `PREMIUM` · `BOLD` · `MINIMAL` · `INDUSTRIAL`
-
----
-
-## 08 — GETTING STARTED
-
-Want to explore the project locally?
-
-### Requirements
-
-- A modern web browser.
-- A code editor such as Visual Studio Code.
-- Git (optional).
-
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/Yahya-tech-AI/vexora.git
+```env
+OPENROUTER_API_KEY=your_api_key
+OPENROUTER_MODEL=openrouter/auto
+SITE_URL=https://your-domain.com
 ```
 
-**2. Enter the project directory**
+For local development, configure `.env.local`.
 
-```bash
-cd vexora
-```
-
-**3. Open the website**
-
-Open `index.html` in your browser.
-
-Alternatively, use the VS Code Live Server extension for local development.
-
-No npm installation or build command is required for the basic frontend.
+**SECURITY**
+- Never expose API keys in frontend code.
+- Never commit private environment files.
+- Keep API credentials server-side.
+- Validate incoming API requests.
 
 ---
 
-## 09 — PROJECT ROADMAP
+## 🚀 LOCAL DEVELOPMENT
 
-VEXORA is being developed in stages.
-
-- [x] Establish brand identity.
-- [x] Define COOL STATION X as the first product concept.
-- [x] Build the initial website.
-- [x] Create the dark industrial design system.
-- [x] Implement responsive navigation.
-- [x] Develop the static product showcase.
-- [x] Remove unnecessary 3D dependencies.
-- [x] Create the dedicated cart page.
-- [ ] Continue website testing and refinement.
-- [ ] Research potential manufacturers and suppliers.
-- [ ] Validate product features and compatibility.
-- [ ] Develop and test a physical prototype.
-- [ ] Finalize product specifications and pricing.
-- [ ] Evaluate commercial launch possibilities.
-
-*Roadmap items are development goals, not confirmed commitments or completed product milestones.*
+1. Open the project in Visual Studio Code.
+2. Configure your environment variables.
+3. Start a compatible local development server.
+4. Open the VEXORA website.
+5. Navigate to VEXORA AI.
+6. Test both intelligence modes.
 
 ---
 
-## 10 — PROJECT STATUS
+## 🌐 DEPLOYMENT
 
-<details>
-<summary><strong>Website Development</strong></summary>
+VEXORA is designed for Vercel deployment.
 
-The website is an active frontend project. Its purpose is to introduce the VEXORA identity and present the COOL STATION X concept.
-
-</details>
-
-<details>
-<summary><strong>Product Development</strong></summary>
-
-COOL STATION X remains in the concept and research stage. No final hardware specifications or production arrangements are confirmed.
-
-</details>
-
-<details>
-<summary><strong>Commercial Availability</strong></summary>
-
-VEXORA is not currently accepting product orders. No confirmed release date or retail price has been announced.
-
-</details>
+1. Connect the GitHub repository.
+2. Configure environment variables.
+3. Deploy the project.
+4. Verify the AI API endpoint.
+5. Test the website and assistant.
 
 ---
 
-## 11 — DISCLAIMER
+## 🛠️ DEVELOPMENT ROADMAP
 
-VEXORA is an independent gaming accessories brand concept.
-
-VEXORA is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment or PlayStation.
-
-All product descriptions, visual representations, names, and concepts are illustrative unless explicitly stated otherwise.
-
-COOL STATION X is a concept under development. Final product specifications, performance, compatibility, pricing, manufacturing, and availability remain unconfirmed.
+- [x] VEXORA brand identity
+- [x] Main website foundation
+- [x] COOL STATION X concept
+- [x] VEXORA AI interface
+- [x] General Intelligence mode
+- [x] Gaming Intelligence mode
+- [x] OpenRouter integration foundation
+- [ ] Production API testing
+- [ ] Streaming responses
+- [ ] Persistent conversation memory
+- [ ] User authentication
+- [ ] AI model selector
+- [ ] Product knowledge database
+- [ ] Advanced AI capabilities
 
 ---
 
-## 12 — THE CREATOR
+## 📌 PROJECT INFORMATION
+
+| PROPERTY | VALUE |
+|:---|:---|
+| BRAND | VEXORA® |
+| HARDWARE | COOL STATION X |
+| HARDWARE ID | VX / 001 |
+| AI DIVISION | VEXORA AI |
+| AI ID | VX / AI-001 |
+| CATEGORY | Gaming Hardware & Technology |
+| STATUS | Active Development |
+
+---
+
+## 📜 LICENSE
+
+All rights reserved.
+
+VEXORA is an independent brand concept under development. Its original branding, designs, website content and associated materials are not offered for unrestricted redistribution or commercial use.
+
+---
+## — THE CREATOR
 
 **Created by Yaya**
 
@@ -286,14 +236,14 @@ An independent developer exploring the intersection of technology, gaming, produ
 
 ---
 
-<div align="center">
-
-# VEXORA® ⚡
-
-### UPGRADE YOUR SETUP. OWN YOUR GAME.
-
-**THE NEXT LEVEL OF GAMING.**
-
-<sub>DESIGNED WITH INTENT. BUILT FOR THE NEXT LEVEL.</sub>
-
-</div>
+<p align="center">
+  <strong>VEXORA®</strong>
+  <br><br>
+  <strong>UPGRADE YOUR SETUP. OWN YOUR GAME.</strong>
+  <br>
+  THE NEXT LEVEL OF GAMING.
+  <br><br>
+  <code>VOID BLACK × ACID LIME</code>
+  <br>
+  <code>VX / 001</code> · <code>VX / AI-001</code>
+</p>
